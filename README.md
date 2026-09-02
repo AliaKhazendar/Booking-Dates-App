@@ -25,4 +25,4 @@ A modern mobile application built with **Flutter** for seamless doctor appointme
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/USERNAME/REPOSITORY_NAME.git](https://github.com/USERNAME/REPOSITORY_NAME.git)
+   git clone https://github.com/AliaKhazendar/Booking-Dates-App.git

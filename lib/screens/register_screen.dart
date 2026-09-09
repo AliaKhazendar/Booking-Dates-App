@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-class registerScreen extends StatefulWidget {
-  registerScreen({Key? key}) : super(key: key);
+import '../services/local_auth_service.dart';
+import 'home_screen.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
 
   @override
-  State<registerScreen> createState() => _registerScreenState();
+  State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
-class _registerScreenState extends State<registerScreen> {
+class _RegisterScreenState extends State<RegisterScreen> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -27,35 +28,17 @@ class _registerScreenState extends State<registerScreen> {
       return;
     }
 
-    final prefs = await SharedPreferences.getInstance();
-
-    await prefs.setString(
-      'user_name',
-      nameController.text.trim(),
-    );
-
-    await prefs.setString(
-      'user_email',
-      emailController.text.trim(),
-    );
-
-    await prefs.setString(
-      'user_password',
-      passwordController.text.trim(),
-    );
-
-    await prefs.setBool(
-      'is_logged_in',
-      true,
+    await LocalAuthService.instance.register(
+      name: nameController.text.trim(),
+      email: emailController.text.trim(),
+      password: passwordController.text.trim(),
     );
 
     if (!mounted) return;
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => homeScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
     );
   }
 
@@ -88,10 +71,7 @@ class _registerScreenState extends State<registerScreen> {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(
-              Icons.arrow_forward,
-              color: Color(0xFF16324F),
-            ),
+            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(
@@ -116,10 +96,7 @@ class _registerScreenState extends State<registerScreen> {
               Text(
                 'أنشئ حسابك واحصل على تجربة حجز أسهل',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFF6B8793),
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
               ),
 
               SizedBox(height: 35),
@@ -181,15 +158,11 @@ class _registerScreenState extends State<registerScreen> {
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD7E9EC),
-                    ),
+                    borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide(
-                      color: Color(0xFFD7E9EC),
-                    ),
+                    borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                   ),
                 ),
               ),
@@ -199,10 +172,7 @@ class _registerScreenState extends State<registerScreen> {
                 Text(
                   errorMessage,
                   textAlign: TextAlign.right,
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.red, fontSize: 12),
                 ),
               ],
 
@@ -259,23 +229,16 @@ class _registerScreenState extends State<registerScreen> {
           textAlign: TextAlign.right,
           decoration: InputDecoration(
             hintText: hint,
-            prefixIcon: Icon(
-              icon,
-              color: Color(0xFF6B8793),
-            ),
+            prefixIcon: Icon(icon, color: Color(0xFF6B8793)),
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
-              borderSide: BorderSide(
-                color: Color(0xFFD7E9EC),
-              ),
+              borderSide: BorderSide(color: Color(0xFFD7E9EC)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(15),
-              borderSide: BorderSide(
-                color: Color(0xFFD7E9EC),
-              ),
+              borderSide: BorderSide(color: Color(0xFFD7E9EC)),
             ),
           ),
         ),

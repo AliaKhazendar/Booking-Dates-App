@@ -1,29 +1,35 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+
+import '../services/local_auth_service.dart';
+import 'home_screen.dart';
 import 'login_screen.dart';
 
-class splashScreen extends StatefulWidget {
-  splashScreen({Key? key}) : super(key: key);
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<splashScreen> createState() => _splashScreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _splashScreenState extends State<splashScreen> {
+class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    _openNextScreen();
+  }
 
-    Timer(
-      Duration(seconds: 2),
-          () {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => loginScreen(),
-          ),
-        );
-      },
+  Future<void> _openNextScreen() async {
+    await Future<void>.delayed(const Duration(seconds: 2));
+    final isLoggedIn = await LocalAuthService.instance.isLoggedIn();
+
+    if (!mounted) return;
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            isLoggedIn ? const HomeScreen() : const LoginScreen(),
+      ),
     );
   }
 
@@ -37,11 +43,7 @@ class _splashScreenState extends State<splashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.add,
-                color: Colors.white,
-                size: 70,
-              ),
+              Icon(Icons.add, color: Colors.white, size: 70),
               SizedBox(height: 12),
               Text(
                 'موعدي',
@@ -54,10 +56,7 @@ class _splashScreenState extends State<splashScreen> {
               SizedBox(height: 8),
               Text(
                 'احجز موعدك بكل سهولة',
-                style: TextStyle(
-                  color: Color(0xFFD9F0F0),
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Color(0xFFD9F0F0), fontSize: 14),
               ),
             ],
           ),

@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import '../models/appointment.dart';
 import '../database/database_helper.dart';
+import '../utils/arabic_date_formatter.dart';
 
-class myAppointmentsScreen extends StatefulWidget {
-  myAppointmentsScreen({Key? key}) : super(key: key);
+class MyAppointmentsScreen extends StatefulWidget {
+  const MyAppointmentsScreen({super.key});
 
   @override
-  State<myAppointmentsScreen> createState() =>
-      _myAppointmentsScreenState();
+  State<MyAppointmentsScreen> createState() => _MyAppointmentsScreenState();
 }
 
-class _myAppointmentsScreenState
-    extends State<myAppointmentsScreen> {
+class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
   // List<Appointment> appointments = [
   //   Appointment(
   //     id: '1',
@@ -41,8 +40,7 @@ class _myAppointmentsScreenState
   }
 
   Future<void> loadAppointments() async {
-    final savedAppointments =
-    await DatabaseHelper.instance.getAppointments();
+    final savedAppointments = await DatabaseHelper.instance.getAppointments();
 
     if (!mounted) return;
 
@@ -68,9 +66,7 @@ class _myAppointmentsScreenState
             ),
             content: Text(
               'هل أنت متأكد من رغبتك في إلغاء هذا الموعد؟',
-              style: TextStyle(
-                color: Color(0xFF6B8793),
-              ),
+              style: TextStyle(color: Color(0xFF6B8793)),
             ),
             actions: [
               TextButton(
@@ -79,18 +75,18 @@ class _myAppointmentsScreenState
                 },
                 child: Text(
                   'تراجع',
-                  style: TextStyle(
-                    color: Color(0xFF6B8793),
-                  ),
+                  style: TextStyle(color: Color(0xFF6B8793)),
                 ),
               ),
               TextButton(
                 onPressed: () async {
-                  final appointmentId =
-                      appointments[index].id;
+                  final navigator = Navigator.of(context);
+                  final messenger = ScaffoldMessenger.of(this.context);
+                  final appointmentId = appointments[index].id;
 
-                  await DatabaseHelper.instance
-                      .deleteAppointment(appointmentId);
+                  await DatabaseHelper.instance.deleteAppointment(
+                    appointmentId,
+                  );
 
                   if (!mounted) return;
 
@@ -98,9 +94,9 @@ class _myAppointmentsScreenState
                     appointments.removeAt(index);
                   });
 
-                  Navigator.pop(context);
+                  navigator.pop();
 
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  messenger.showSnackBar(
                     SnackBar(
                       content: Text(
                         'تم إلغاء الموعد بنجاح',
@@ -147,47 +143,32 @@ class _myAppointmentsScreenState
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(
-              Icons.arrow_forward,
-              color: Color(0xFF16324F),
-            ),
+            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
           ),
         ),
         body: isLoading
-            ? Center(
-          child: CircularProgressIndicator(
-            color: Color(0xFF168AAD),
-          ),
-        )
+            ? Center(child: CircularProgressIndicator(color: Color(0xFF168AAD)))
             : appointments.isEmpty
             ? emptyAppointments()
             : ListView.builder(
-          padding: EdgeInsets.all(20),
-          itemCount: appointments.length,
-          itemBuilder: (context, index) {
-            return appointmentCard(
-              appointments[index],
-              index,
-            );
-          },
-        ),
+                padding: EdgeInsets.all(20),
+                itemCount: appointments.length,
+                itemBuilder: (context, index) {
+                  return appointmentCard(appointments[index], index);
+                },
+              ),
       ),
     );
   }
 
-  Widget appointmentCard(
-      Appointment appointment,
-      int index,
-      ) {
+  Widget appointmentCard(Appointment appointment, int index) {
     return Container(
       margin: EdgeInsets.only(bottom: 13),
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Color(0xFFD7E9EC),
-        ),
+        border: Border.all(color: Color(0xFFD7E9EC)),
       ),
       child: Column(
         children: [
@@ -200,11 +181,7 @@ class _myAppointmentsScreenState
                   color: Color(0xFFE6F4F5),
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: Icon(
-                  Icons.person,
-                  color: Color(0xFF168AAD),
-                  size: 26,
-                ),
+                child: Icon(Icons.person, color: Color(0xFF168AAD), size: 26),
               ),
               SizedBox(width: 11),
               Expanded(
@@ -222,19 +199,13 @@ class _myAppointmentsScreenState
                     SizedBox(height: 4),
                     Text(
                       appointment.specialty,
-                      style: TextStyle(
-                        color: Color(0xFF6B8793),
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
                     ),
                   ],
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: Color(0xFFE6F4F5),
                   borderRadius: BorderRadius.circular(20),
@@ -251,20 +222,15 @@ class _myAppointmentsScreenState
             ],
           ),
           SizedBox(height: 15),
-          Divider(
-            color: Color(0xFFD7E9EC),
-          ),
+          Divider(color: Color(0xFFD7E9EC)),
           SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              appointmentInfo(
-                icon: Icons.access_time,
-                value: appointment.time,
-              ),
+              appointmentInfo(icon: Icons.access_time, value: appointment.time),
               appointmentInfo(
                 icon: Icons.calendar_month,
-                value: appointment.date,
+                value: formatStoredAppointmentDate(appointment.date),
               ),
             ],
           ),
@@ -277,18 +243,14 @@ class _myAppointmentsScreenState
               },
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.red,
-                side: BorderSide(
-                  color: Colors.red,
-                ),
+                side: BorderSide(color: Colors.red),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(13),
                 ),
               ),
               child: Text(
                 'إلغاء الموعد',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -297,25 +259,12 @@ class _myAppointmentsScreenState
     );
   }
 
-  Widget appointmentInfo({
-    required IconData icon,
-    required String value,
-  }) {
+  Widget appointmentInfo({required IconData icon, required String value}) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: Color(0xFF168AAD),
-          size: 17,
-        ),
+        Icon(icon, color: Color(0xFF168AAD), size: 17),
         SizedBox(width: 6),
-        Text(
-          value,
-          style: TextStyle(
-            color: Color(0xFF16324F),
-            fontSize: 13,
-          ),
-        ),
+        Text(value, style: TextStyle(color: Color(0xFF16324F), fontSize: 13)),
       ],
     );
   }
@@ -353,10 +302,7 @@ class _myAppointmentsScreenState
             Text(
               'احجز موعدك الأول مع طبيب موثوق.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Color(0xFF6B8793),
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
             ),
           ],
         ),

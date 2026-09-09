@@ -5,8 +5,7 @@ import '../models/appointment.dart';
 class DatabaseHelper {
   DatabaseHelper._privateConstructor();
 
-  static final DatabaseHelper instance =
-  DatabaseHelper._privateConstructor();
+  static final DatabaseHelper instance = DatabaseHelper._privateConstructor();
 
   Database? _database;
 
@@ -41,32 +40,23 @@ class DatabaseHelper {
     );
   }
 
-  Future<void> insertAppointment(
-      Appointment appointment,
-      ) async {
+  Future<void> insertAppointment(Appointment appointment) async {
     final database = await instance.database;
 
-    await database.insert(
-      'appointments',
-      {
-        'id': appointment.id,
-        'doctorName': appointment.doctorName,
-        'specialty': appointment.specialty,
-        'date': appointment.date,
-        'time': appointment.time,
-        'status': appointment.status,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await database.insert('appointments', {
+      'id': appointment.id,
+      'doctorName': appointment.doctorName,
+      'specialty': appointment.specialty,
+      'date': appointment.date,
+      'time': appointment.time,
+      'status': appointment.status,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<List<Appointment>> getAppointments() async {
     final database = await instance.database;
 
-    final result = await database.query(
-      'appointments',
-      orderBy: 'date ASC',
-    );
+    final result = await database.query('appointments', orderBy: 'date ASC');
 
     return result.map((item) {
       return Appointment(
@@ -83,10 +73,6 @@ class DatabaseHelper {
   Future<void> deleteAppointment(String id) async {
     final database = await instance.database;
 
-    await database.delete(
-      'appointments',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    await database.delete('appointments', where: 'id = ?', whereArgs: [id]);
   }
 }

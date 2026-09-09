@@ -1,28 +1,54 @@
-# Mawedy - Doctor Appointment Booking App 🩺
+# Mawedy — Doctor Appointment Booking App 🩺
 
-A modern mobile application built with **Flutter** for seamless doctor appointment booking and management, featuring full RTL support for Arabic localization.
+Mawedy is an Arabic, RTL-first Flutter student project for browsing doctors,
+booking appointments, and managing appointments stored on the device.
 
----
+## Features
 
-### ✨ Features
-* **Browse Doctors & Specialties:** Explore doctors categorized by specialty (Family Medicine, Cardiology, Pediatrics, Dermatology, etc.).
-* **Instant Search:** Search doctors quickly by name or specialty.
-* **Detailed Doctor Profiles:** View clinic details, experience, patient ratings, and available slots.
-* **Flexible Booking System:** Select preferred dates and times with instant confirmation.
-* **Appointment Management:** Track upcoming appointments with the option to cancel at any time.
-* **User Authentication:** Complete Login & Registration system with persistent user sessions.
+- Browse and search doctors by name or specialty.
+- View doctor profiles, clinics, ratings, and experience.
+- Book one of the next available dates and select a time.
+- View and cancel locally stored appointments.
+- Register, sign in, and retain a device-local session.
 
----
+## Technology
 
-### 🛠️ Built With
-* **Flutter & Dart** - Cross-platform UI development.
-* **SQLite / Sqflite** - Local relational database for appointment records.
-* **SharedPreferences** - Persistent local storage for user credentials and session states.
+- Flutter and Dart
+- SQLite through `sqflite` for appointments
+- `SharedPreferences` for the local profile and session
+- Salted PBKDF2 password verifiers through `cryptography`
 
----
+## Important authentication limitation
 
-### 🚀 Getting Started
+Authentication in this project is an offline classroom demonstration. Accounts
+exist only on the current device; there is no server, identity provider, account
+recovery, or multi-device synchronization. Passwords are not stored as plain
+text, but this design must not be treated as production authentication.
 
-1. Clone the repository:
+## Getting started
+
+1. Install a Flutter SDK compatible with the version in `pubspec.yaml`.
+2. Clone the repository:
+
    ```bash
    git clone https://github.com/AliaKhazendar/Booking-Dates-App.git
+   cd Booking-Dates-App
+   ```
+
+3. Install dependencies and run the application:
+
+   ```bash
+   flutter pub get
+   flutter run
+   ```
+
+## Quality checks
+
+```bash
+flutter analyze
+flutter test
+flutter build apk --debug
+```
+
+The canonical Android project is under `android/`, following the standard
+Flutter project layout.

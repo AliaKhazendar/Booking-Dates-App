@@ -2,60 +2,45 @@ import 'package:flutter/material.dart';
 import '../models/doctor.dart';
 import '../database/database_helper.dart';
 import '../models/appointment.dart';
+import '../utils/arabic_date_formatter.dart';
 
-class bookAppointmentScreen extends StatefulWidget {
+class BookAppointmentScreen extends StatefulWidget {
   final Doctor doctor;
 
-  bookAppointmentScreen({
-    Key? key,
-    required this.doctor,
-  }) : super(key: key);
+  const BookAppointmentScreen({super.key, required this.doctor});
 
   @override
-  State<bookAppointmentScreen> createState() =>
-      _bookAppointmentScreenState();
+  State<BookAppointmentScreen> createState() => _BookAppointmentScreenState();
 }
 
-class _bookAppointmentScreenState
-    extends State<bookAppointmentScreen> {
+class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
   int selectedDate = 0;
   String selectedTime = '09:00 ص';
 
-  List<Map<String, String>> dates = [
-    {
-      'day': 'اليوم',
-      'date': '21 أغسطس',
-    },
-    {
-      'day': 'السبت',
-      'date': '22 أغسطس',
-    },
-    {
-      'day': 'الأحد',
-      'date': '23 أغسطس',
-    },
-  ];
+  late final List<BookingDateOption> dates;
 
-  List<String> times = [
-    '09:00 ص',
-    '10:30 ص',
-    '01:00 م',
-    '03:30 م',
-  ];
+  final List<String> times = ['09:00 ص', '10:30 ص', '01:00 م', '03:30 م'];
+
+  @override
+  void initState() {
+    super.initState();
+    dates = buildBookingDateOptions(DateTime.now());
+  }
 
   Future<void> confirmBooking() async {
     final appointment = Appointment(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       doctorName: widget.doctor.name,
       specialty: widget.doctor.specialty,
-      date: dates[selectedDate]['date']!,
+      date: dates[selectedDate].storageValue,
       time: selectedTime,
       status: 'قادم',
     );
 
-    await DatabaseHelper.instance.insertAppointment(
-      appointment,
-    );
+    await DatabaseHelper.instance.insertAppointment(appointment);
+
+    if (!mounted) return;
+
     showDialog(
       context: context,
       builder: (context) {
@@ -71,11 +56,8 @@ class _bookAppointmentScreenState
             ),
             content: Text(
               'تم حجز موعدك مع ${widget.doctor.name} بتاريخ '
-                  '${dates[selectedDate]['date']} الساعة $selectedTime',
-              style: TextStyle(
-                color: Color(0xFF6B8793),
-                height: 1.6,
-              ),
+              '${dates[selectedDate].displayDate} الساعة $selectedTime',
+              style: TextStyle(color: Color(0xFF6B8793), height: 1.6),
             ),
             actions: [
               TextButton(
@@ -121,10 +103,7 @@ class _bookAppointmentScreenState
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(
-              Icons.arrow_forward,
-              color: Color(0xFF16324F),
-            ),
+            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(
@@ -138,9 +117,7 @@ class _bookAppointmentScreenState
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Color(0xFFD7E9EC),
-                  ),
+                  border: Border.all(color: Color(0xFFD7E9EC)),
                 ),
                 child: Row(
                   children: [
@@ -201,66 +178,59 @@ class _bookAppointmentScreenState
               SizedBox(height: 12),
 
               Row(
-                children: List.generate(
-                  dates.length,
-                      (index) {
-                    final isSelected = selectedDate == index;
+                children: List.generate(dates.length, (index) {
+                  final isSelected = selectedDate == index;
 
-                    return Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedDate = index;
-                          });
-                        },
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            left: index == 0 ? 0 : 5,
-                            right: index == dates.length - 1 ? 0 : 5,
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            vertical: 15,
-                          ),
-                          decoration: BoxDecoration(
+                  return Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedDate = index;
+                        });
+                      },
+                      child: Container(
+                        margin: EdgeInsets.only(
+                          left: index == 0 ? 0 : 5,
+                          right: index == dates.length - 1 ? 0 : 5,
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 15),
+                        decoration: BoxDecoration(
+                          color: isSelected ? Color(0xFF168AAD) : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
                             color: isSelected
                                 ? Color(0xFF168AAD)
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: isSelected
-                                  ? Color(0xFF168AAD)
-                                  : Color(0xFFD7E9EC),
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                dates[index]['day']!,
-                                style: TextStyle(
-                                  color: isSelected
-                                      ? Color(0xFFD9F0F0)
-                                      : Color(0xFF6B8793),
-                                  fontSize: 12,
-                                ),
-                              ),
-                              SizedBox(height: 6),
-                              Text(
-                                dates[index]['date']!,
-                                style: TextStyle(
-                                  color: isSelected
-                                      ? Colors.white
-                                      : Color(0xFF16324F),
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
+                                : Color(0xFFD7E9EC),
                           ),
                         ),
+                        child: Column(
+                          children: [
+                            Text(
+                              dates[index].dayLabel,
+                              style: TextStyle(
+                                color: isSelected
+                                    ? Color(0xFFD9F0F0)
+                                    : Color(0xFF6B8793),
+                                fontSize: 12,
+                              ),
+                            ),
+                            SizedBox(height: 6),
+                            Text(
+                              dates[index].displayDate,
+                              style: TextStyle(
+                                color: isSelected
+                                    ? Colors.white
+                                    : Color(0xFF16324F),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                }),
               ),
 
               SizedBox(height: 25),
@@ -292,13 +262,9 @@ class _bookAppointmentScreenState
                     },
                     child: Container(
                       width: 100,
-                      padding: EdgeInsets.symmetric(
-                        vertical: 13,
-                      ),
+                      padding: EdgeInsets.symmetric(vertical: 13),
                       decoration: BoxDecoration(
-                        color: isSelected
-                            ? Color(0xFFE6F4F5)
-                            : Colors.white,
+                        color: isSelected ? Color(0xFFE6F4F5) : Colors.white,
                         borderRadius: BorderRadius.circular(13),
                         border: Border.all(
                           color: isSelected
@@ -329,9 +295,7 @@ class _bookAppointmentScreenState
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Color(0xFFD7E9EC),
-                  ),
+                  border: Border.all(color: Color(0xFFD7E9EC)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -348,18 +312,12 @@ class _bookAppointmentScreenState
                     SizedBox(height: 15),
                     summaryRow(
                       title: 'التاريخ',
-                      value: dates[selectedDate]['date']!,
+                      value: dates[selectedDate].displayDate,
                     ),
                     SizedBox(height: 12),
-                    summaryRow(
-                      title: 'الوقت',
-                      value: selectedTime,
-                    ),
+                    summaryRow(title: 'الوقت', value: selectedTime),
                     SizedBox(height: 12),
-                    summaryRow(
-                      title: 'نوع الزيارة',
-                      value: 'استشارة طبية',
-                    ),
+                    summaryRow(title: 'نوع الزيارة', value: 'استشارة طبية'),
                   ],
                 ),
               ),
@@ -370,10 +328,7 @@ class _bookAppointmentScreenState
                 height: 53,
                 child: ElevatedButton.icon(
                   onPressed: confirmBooking,
-                  icon: Icon(
-                    Icons.check,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.check, color: Colors.white),
                   label: Text(
                     'تأكيد الحجز',
                     style: TextStyle(
@@ -397,10 +352,7 @@ class _bookAppointmentScreenState
     );
   }
 
-  Widget summaryRow({
-    required String title,
-    required String value,
-  }) {
+  Widget summaryRow({required String title, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -411,13 +363,7 @@ class _bookAppointmentScreenState
             fontWeight: FontWeight.bold,
           ),
         ),
-        Text(
-          title,
-          style: TextStyle(
-            color: Color(0xFF6B8793),
-            fontSize: 13,
-          ),
-        ),
+        Text(title, style: TextStyle(color: Color(0xFF6B8793), fontSize: 13)),
       ],
     );
   }

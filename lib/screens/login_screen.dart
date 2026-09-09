@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/local_auth_service.dart';
 import 'home_screen.dart';
 import 'register_screen.dart';
 
-class loginScreen extends StatefulWidget {
-  loginScreen({Key? key}) : super(key: key);
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
-  State<loginScreen> createState() => _loginScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _loginScreenState extends State<loginScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -37,14 +37,14 @@ class _loginScreenState extends State<loginScreen> {
       errorMessage = '';
     });
 
-    final prefs = await SharedPreferences.getInstance();
+    final result = await LocalAuthService.instance.login(
+      email: email,
+      password: password,
+    );
 
-    // جلب بيانات الحساب المسجلة
-    final savedEmail = prefs.getString('user_email');
-    final savedPassword = prefs.getString('user_password');
+    if (!mounted) return;
 
-    // لا يوجد حساب
-    if (savedEmail == null || savedPassword == null) {
+    if (result == LoginResult.noAccount) {
       setState(() {
         isLoading = false;
         errorMessage = 'لا يوجد حساب مسجل، يرجى إنشاء حساب أولًا';
@@ -53,7 +53,7 @@ class _loginScreenState extends State<loginScreen> {
     }
 
     // التحقق من البيانات
-    if (email != savedEmail || password != savedPassword) {
+    if (result == LoginResult.invalidCredentials) {
       setState(() {
         isLoading = false;
         errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
@@ -61,20 +61,13 @@ class _loginScreenState extends State<loginScreen> {
       return;
     }
 
-    // تسجيل الدخول بنجاح
-    await prefs.setBool('is_logged_in', true);
-
-    if (!mounted) return;
-
     setState(() {
       isLoading = false;
     });
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => homeScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
     );
   }
 
@@ -93,10 +86,7 @@ class _loginScreenState extends State<loginScreen> {
         backgroundColor: Color(0xFFF6FBFC),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 28,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -122,11 +112,7 @@ class _loginScreenState extends State<loginScreen> {
                         color: Color(0xFF168AAD),
                         borderRadius: BorderRadius.circular(17),
                       ),
-                      child: Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 27,
-                      ),
+                      child: Icon(Icons.add, color: Colors.white, size: 27),
                     ),
                   ],
                 ),
@@ -160,7 +146,7 @@ class _loginScreenState extends State<loginScreen> {
 
                 Text(
                   'اختر الطبيب والوقت المناسب لك، '
-                      'وخلي موعدك دائمًا تحت السيطرة.',
+                  'وخلي موعدك دائمًا تحت السيطرة.',
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Color(0xFF6B8793),
@@ -176,9 +162,7 @@ class _loginScreenState extends State<loginScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: Color(0xFFD7E9EC),
-                    ),
+                    border: Border.all(color: Color(0xFFD7E9EC)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -214,15 +198,11 @@ class _loginScreenState extends State<loginScreen> {
                           fillColor: Color(0xFFF6FBFC),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
-                              color: Color(0xFFD7E9EC),
-                            ),
+                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
-                              color: Color(0xFFD7E9EC),
-                            ),
+                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
@@ -280,15 +260,11 @@ class _loginScreenState extends State<loginScreen> {
                           fillColor: Color(0xFFF6FBFC),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
-                              color: Color(0xFFD7E9EC),
-                            ),
+                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
-                              color: Color(0xFFD7E9EC),
-                            ),
+                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
@@ -306,10 +282,7 @@ class _loginScreenState extends State<loginScreen> {
                         Text(
                           errorMessage,
                           textAlign: TextAlign.right,
-                          style: TextStyle(
-                            color: Colors.red,
-                            fontSize: 12,
-                          ),
+                          style: TextStyle(color: Colors.red, fontSize: 12),
                         ),
                       ],
 
@@ -322,21 +295,16 @@ class _loginScreenState extends State<loginScreen> {
                           onPressed: isLoading ? null : login,
                           icon: isLoading
                               ? SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                              : Icon(
-                            Icons.arrow_back,
-                            color: Colors.white,
-                          ),
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : Icon(Icons.arrow_back, color: Colors.white),
                           label: Text(
-                            isLoading
-                                ? 'جاري الدخول...'
-                                : 'الدخول إلى حسابي',
+                            isLoading ? 'جاري الدخول...' : 'الدخول إلى حسابي',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -345,8 +313,7 @@ class _loginScreenState extends State<loginScreen> {
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Color(0xFF168AAD),
-                            disabledBackgroundColor:
-                            Color(0xFF8BBFCA),
+                            disabledBackgroundColor: Color(0xFF8BBFCA),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(17),
                             ),
@@ -362,17 +329,14 @@ class _loginScreenState extends State<loginScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) =>
-                                  registerScreen(),
+                              builder: (context) => const RegisterScreen(),
                             ),
                           );
                         },
                         child: Text.rich(
                           TextSpan(
                             text: 'ليس لديك حساب؟ ',
-                            style: TextStyle(
-                              color: Color(0xFF6B8793),
-                            ),
+                            style: TextStyle(color: Color(0xFF6B8793)),
                             children: [
                               TextSpan(
                                 text: 'إنشاء حساب',
@@ -394,10 +358,7 @@ class _loginScreenState extends State<loginScreen> {
                 Text(
                   'نسخة تجريبية لمشروع جامعي',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Color(0xFF6B8793),
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
                 ),
               ],
             ),

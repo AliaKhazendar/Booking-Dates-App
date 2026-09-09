@@ -5,14 +5,14 @@ import 'doctor_details_screen.dart';
 import 'my_appointments_screen.dart';
 import 'profile_screen.dart';
 
-class homeScreen extends StatefulWidget {
-  homeScreen({Key? key}) : super(key: key);
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<homeScreen> createState() => _homeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _homeScreenState extends State<homeScreen> {
+class _HomeScreenState extends State<HomeScreen> {
   String selectedSpecialty = 'الكل';
   String searchText = '';
 
@@ -26,10 +26,11 @@ class _homeScreenState extends State<homeScreen> {
 
   List<Doctor> get filteredDoctors {
     return doctors.where((doctor) {
-      final matchesSpecialty = selectedSpecialty == 'الكل' ||
-          doctor.specialty == selectedSpecialty;
+      final matchesSpecialty =
+          selectedSpecialty == 'الكل' || doctor.specialty == selectedSpecialty;
 
-      final matchesSearch = doctor.name.contains(searchText) ||
+      final matchesSearch =
+          doctor.name.contains(searchText) ||
           doctor.specialty.contains(searchText);
 
       return matchesSpecialty && matchesSearch;
@@ -64,7 +65,7 @@ class _homeScreenState extends State<homeScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => myAppointmentsScreen(),
+                  builder: (context) => const MyAppointmentsScreen(),
                 ),
               );
             }
@@ -72,9 +73,7 @@ class _homeScreenState extends State<homeScreen> {
             if (index == 2) {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => profileScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
               );
             }
           },
@@ -99,12 +98,7 @@ class _homeScreenState extends State<homeScreen> {
         ),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              left: 20,
-              right: 20,
-              top: 18,
-              bottom: 25,
-            ),
+            padding: EdgeInsets.only(left: 20, right: 20, top: 18, bottom: 25),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -119,11 +113,7 @@ class _homeScreenState extends State<homeScreen> {
                         color: Color(0xFF168AAD),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 24,
-                      ),
+                      child: Icon(Icons.add, color: Colors.white, size: 24),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -196,7 +186,7 @@ class _homeScreenState extends State<homeScreen> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => doctorDetailsScreen(
+                                      builder: (context) => DoctorDetailsScreen(
                                         doctor: doctors.first,
                                       ),
                                     ),
@@ -249,29 +239,20 @@ class _homeScreenState extends State<homeScreen> {
                       color: Color(0xFF6B8793),
                       fontSize: 14,
                     ),
-                    prefixIcon: Icon(
-                      Icons.search,
-                      color: Color(0xFF6B8793),
-                    ),
+                    prefixIcon: Icon(Icons.search, color: Color(0xFF6B8793)),
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: Color(0xFFD7E9EC),
-                      ),
+                      borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: Color(0xFFD7E9EC),
-                      ),
+                      borderSide: BorderSide(color: Color(0xFFD7E9EC)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(
-                        color: Color(0xFF168AAD),
-                      ),
+                      borderSide: BorderSide(color: Color(0xFF168AAD)),
                     ),
                   ),
                 ),
@@ -309,8 +290,7 @@ class _homeScreenState extends State<homeScreen> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: specialties.length,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(width: 8),
+                    separatorBuilder: (context, index) => SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final specialty = specialties[index];
                       final isSelected = specialty == selectedSpecialty;
@@ -326,15 +306,11 @@ class _homeScreenState extends State<homeScreen> {
                         selectedColor: Color(0xFF168AAD),
                         backgroundColor: Colors.white,
                         labelStyle: TextStyle(
-                          color: isSelected
-                              ? Colors.white
-                              : Color(0xFF16324F),
+                          color: isSelected ? Colors.white : Color(0xFF16324F),
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
-                        side: BorderSide(
-                          color: Color(0xFFD7E9EC),
-                        ),
+                        side: BorderSide(color: Color(0xFFD7E9EC)),
                       );
                     },
                   ),
@@ -374,16 +350,11 @@ class _homeScreenState extends State<homeScreen> {
                     child: Text(
                       'لا يوجد أطباء مطابقون للبحث',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFF6B8793),
-                        fontSize: 14,
-                      ),
+                      style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
                     ),
                   )
                 else
-                  ...filteredDoctors.map(
-                        (doctor) => doctorCard(doctor),
-                  ),
+                  ...filteredDoctors.map((doctor) => doctorCard(doctor)),
               ],
             ),
           ),
@@ -399,9 +370,7 @@ class _homeScreenState extends State<homeScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => doctorDetailsScreen(
-              doctor: doctor,
-            ),
+            builder: (context) => DoctorDetailsScreen(doctor: doctor),
           ),
         );
       },
@@ -411,16 +380,11 @@ class _homeScreenState extends State<homeScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: Color(0xFFD7E9EC),
-          ),
+          border: Border.all(color: Color(0xFFD7E9EC)),
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.chevron_left,
-              color: Color(0xFF6B8793),
-            ),
+            Icon(Icons.chevron_left, color: Color(0xFF6B8793)),
             SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -449,10 +413,7 @@ class _homeScreenState extends State<homeScreen> {
                   Text(
                     doctor.clinic,
                     textAlign: TextAlign.right,
-                    style: TextStyle(
-                      color: Color(0xFF6B8793),
-                      fontSize: 11,
-                    ),
+                    style: TextStyle(color: Color(0xFF6B8793), fontSize: 11),
                   ),
                   SizedBox(height: 8),
                   Row(
@@ -466,11 +427,7 @@ class _homeScreenState extends State<homeScreen> {
                         ),
                       ),
                       SizedBox(width: 10),
-                      Icon(
-                        Icons.star,
-                        color: Colors.amber,
-                        size: 16,
-                      ),
+                      Icon(Icons.star, color: Colors.amber, size: 16),
                       SizedBox(width: 3),
                       Text(
                         doctor.rating,
@@ -493,11 +450,7 @@ class _homeScreenState extends State<homeScreen> {
                 color: Color(0xFFE6F4F5),
                 borderRadius: BorderRadius.circular(17),
               ),
-              child: Icon(
-                Icons.person,
-                color: Color(0xFF168AAD),
-                size: 34,
-              ),
+              child: Icon(Icons.person, color: Color(0xFF168AAD), size: 34),
             ),
           ],
         ),

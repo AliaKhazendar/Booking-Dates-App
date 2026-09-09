@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/local_auth_service.dart';
 import 'login_screen.dart';
 
-class profileScreen extends StatefulWidget {
-  profileScreen({Key? key}) : super(key: key);
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
 
   @override
-  State<profileScreen> createState() => _profileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _profileScreenState extends State<profileScreen> {
+class _ProfileScreenState extends State<ProfileScreen> {
   String userName = '';
   String userEmail = '';
 
@@ -21,16 +21,13 @@ class _profileScreenState extends State<profileScreen> {
   }
 
   Future<void> loadUserData() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    final name = prefs.getString('user_name') ?? '';
-    final email = prefs.getString('user_email') ?? '';
+    final profile = await LocalAuthService.instance.getProfile();
 
     if (!mounted) return;
 
     setState(() {
-      userName = name;
-      userEmail = email;
+      userName = profile.name;
+      userEmail = profile.email;
     });
   }
 
@@ -59,10 +56,7 @@ class _profileScreenState extends State<profileScreen> {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(
-              Icons.arrow_forward,
-              color: Color(0xFF16324F),
-            ),
+            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
           ),
         ),
 
@@ -105,8 +99,7 @@ class _profileScreenState extends State<profileScreen> {
                     // بيانات المستخدم
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
                             'مرحبًا بك',
@@ -119,9 +112,7 @@ class _profileScreenState extends State<profileScreen> {
                           SizedBox(height: 5),
 
                           Text(
-                            userName.isEmpty
-                                ? 'المستخدم'
-                                : userName,
+                            userName.isEmpty ? 'المستخدم' : userName,
                             textAlign: TextAlign.right,
                             style: TextStyle(
                               color: Colors.white,
@@ -151,37 +142,22 @@ class _profileScreenState extends State<profileScreen> {
 
               // الإحصائيات
               Container(
-                padding: EdgeInsets.symmetric(
-                  vertical: 20,
-                ),
+                padding: EdgeInsets.symmetric(vertical: 20),
 
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Color(0xFFD7E9EC),
-                  ),
+                  border: Border.all(color: Color(0xFFD7E9EC)),
                 ),
 
                 child: Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    statisticItem(
-                      number: '2',
-                      title: 'مواعيد قادمة',
-                    ),
+                    statisticItem(number: '2', title: 'مواعيد قادمة'),
 
-                    Container(
-                      width: 1,
-                      height: 38,
-                      color: Color(0xFFD7E9EC),
-                    ),
+                    Container(width: 1, height: 38, color: Color(0xFFD7E9EC)),
 
-                    statisticItem(
-                      number: '5',
-                      title: 'إجمالي المواعيد',
-                    ),
+                    statisticItem(number: '5', title: 'إجمالي المواعيد'),
                   ],
                 ),
               ),
@@ -202,17 +178,12 @@ class _profileScreenState extends State<profileScreen> {
 
               // قائمة الإعدادات
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 5,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 5),
 
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Color(0xFFD7E9EC),
-                  ),
+                  border: Border.all(color: Color(0xFFD7E9EC)),
                 ),
 
                 child: Column(
@@ -221,10 +192,7 @@ class _profileScreenState extends State<profileScreen> {
                       icon: Icons.person_outline,
                       title: 'المعلومات الشخصية',
                       onTap: () {
-                        showMessage(
-                          context,
-                          'المعلومات الشخصية',
-                        );
+                        showMessage(context, 'المعلومات الشخصية');
                       },
                     ),
 
@@ -243,10 +211,7 @@ class _profileScreenState extends State<profileScreen> {
                       icon: Icons.help_outline,
                       title: 'المساعدة والدعم',
                       onTap: () {
-                        showMessage(
-                          context,
-                          'قسم المساعدة سيتم إضافته لاحقًا',
-                        );
+                        showMessage(context, 'قسم المساعدة سيتم إضافته لاحقًا');
                       },
                     ),
 
@@ -268,10 +233,7 @@ class _profileScreenState extends State<profileScreen> {
               Text(
                 'موعدي • الإصدار التجريبي 1.0',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFF6B8793),
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
               ),
             ],
           ),
@@ -281,10 +243,7 @@ class _profileScreenState extends State<profileScreen> {
   }
 
   // عنصر الإحصائيات
-  Widget statisticItem({
-    required String number,
-    required String title,
-  }) {
+  Widget statisticItem({required String number, required String title}) {
     return Column(
       children: [
         Text(
@@ -298,13 +257,7 @@ class _profileScreenState extends State<profileScreen> {
 
         SizedBox(height: 5),
 
-        Text(
-          title,
-          style: TextStyle(
-            color: Color(0xFF6B8793),
-            fontSize: 12,
-          ),
-        ),
+        Text(title, style: TextStyle(color: Color(0xFF6B8793), fontSize: 12)),
       ],
     );
   }
@@ -321,10 +274,7 @@ class _profileScreenState extends State<profileScreen> {
       onTap: onTap,
       contentPadding: EdgeInsets.zero,
 
-      leading: Icon(
-        Icons.chevron_left,
-        color: Colors.grey.shade400,
-      ),
+      leading: Icon(Icons.chevron_left, color: Colors.grey.shade400),
 
       trailing: Container(
         width: 38,
@@ -337,11 +287,7 @@ class _profileScreenState extends State<profileScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
 
-        child: Icon(
-          icon,
-          color: iconColor,
-          size: 19,
-        ),
+        child: Icon(icon, color: iconColor, size: 19),
       ),
 
       title: Text(
@@ -357,16 +303,10 @@ class _profileScreenState extends State<profileScreen> {
   }
 
   // رسالة بسيطة
-  void showMessage(
-      BuildContext context,
-      String message,
-      ) {
+  void showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          textDirection: TextDirection.rtl,
-        ),
+        content: Text(message, textDirection: TextDirection.rtl),
         backgroundColor: Color(0xFF168AAD),
       ),
     );
@@ -392,9 +332,7 @@ class _profileScreenState extends State<profileScreen> {
 
             content: Text(
               'هل تريد تسجيل الخروج من التطبيق؟',
-              style: TextStyle(
-                color: Color(0xFF6B8793),
-              ),
+              style: TextStyle(color: Color(0xFF6B8793)),
             ),
 
             actions: [
@@ -406,23 +344,14 @@ class _profileScreenState extends State<profileScreen> {
 
                 child: Text(
                   'تراجع',
-                  style: TextStyle(
-                    color: Color(0xFF6B8793),
-                  ),
+                  style: TextStyle(color: Color(0xFF6B8793)),
                 ),
               ),
 
               // تسجيل الخروج
               TextButton(
                 onPressed: () async {
-                  final prefs =
-                  await SharedPreferences.getInstance();
-
-                  // تغيير حالة تسجيل الدخول
-                  await prefs.setBool(
-                    'is_logged_in',
-                    false,
-                  );
+                  await LocalAuthService.instance.logout();
 
                   if (!context.mounted) return;
 
@@ -433,10 +362,9 @@ class _profileScreenState extends State<profileScreen> {
                   Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
-                      builder: (context) =>
-                          loginScreen(),
+                      builder: (context) => const LoginScreen(),
                     ),
-                        (route) => false,
+                    (route) => false,
                   );
                 },
 

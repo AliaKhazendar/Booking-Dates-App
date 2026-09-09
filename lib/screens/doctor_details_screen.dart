@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import '../models/doctor.dart';
 import 'book_appointment_screen.dart';
 
-class doctorDetailsScreen extends StatelessWidget {
+class DoctorDetailsScreen extends StatelessWidget {
   final Doctor doctor;
 
-  doctorDetailsScreen({
-    Key? key,
-    required this.doctor,
-  }) : super(key: key);
+  const DoctorDetailsScreen({super.key, required this.doctor});
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +29,7 @@ class doctorDetailsScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(
-              Icons.arrow_forward,
-              color: Color(0xFF16324F),
-            ),
+            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(
@@ -101,11 +95,7 @@ class doctorDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(width: 14),
-                        Icon(
-                          Icons.star,
-                          color: Colors.amber,
-                          size: 18,
-                        ),
+                        Icon(Icons.star, color: Colors.amber, size: 18),
                         SizedBox(width: 4),
                         Text(
                           doctor.rating,
@@ -128,9 +118,7 @@ class doctorDetailsScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Color(0xFFD7E9EC),
-                  ),
+                  border: Border.all(color: Color(0xFFD7E9EC)),
                 ),
                 child: Column(
                   children: [
@@ -208,16 +196,12 @@ class doctorDetailsScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => bookAppointmentScreen(
-                          doctor: doctor,
-                        ),
+                        builder: (context) =>
+                            BookAppointmentScreen(doctor: doctor),
                       ),
                     );
                   },
-                  icon: Icon(
-                    Icons.calendar_month,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.calendar_month, color: Colors.white),
                   label: Text(
                     'اختيار موعد',
                     style: TextStyle(
@@ -248,11 +232,7 @@ class doctorDetailsScreen extends StatelessWidget {
   }) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: Color(0xFF168AAD),
-          size: 21,
-        ),
+        Icon(icon, color: Color(0xFF168AAD), size: 21),
         SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -260,10 +240,7 @@ class doctorDetailsScreen extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: TextStyle(
-                  color: Color(0xFF6B8793),
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
               ),
               SizedBox(height: 3),
               Text(
@@ -284,10 +261,7 @@ class doctorDetailsScreen extends StatelessWidget {
 
   Widget availableTime(String time) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 11,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       decoration: BoxDecoration(
         color: Color(0xFFE6F4F5),
         borderRadius: BorderRadius.circular(13),

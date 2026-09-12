@@ -157,67 +157,71 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(height: 12),
 
               // خيارات الإعدادات مع ربط الصفحات الجديدة
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFD7E9EC)),
-                ),
-                child: Column(
-                  children: [
-                    profileOption(
-                      icon: Icons.person_outline,
-                      title: 'المعلومات الشخصية',
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => PersonalInfoScreen(
-                              initialName: userName,
-                              initialEmail: userEmail,
+              Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                clipBehavior: Clip.antiAlias,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFD7E9EC)),
+                  ),
+                  child: Column(
+                    children: [
+                      profileOption(
+                        icon: Icons.person_outline,
+                        title: 'المعلومات الشخصية',
+                        onTap: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => PersonalInfoScreen(
+                                initialName: userName,
+                                initialEmail: userEmail,
+                              ),
                             ),
-                          ),
-                        );
-                        loadUserData(); // إعادة تحميل البيانات في حال تم التعديل
-                      },
-                    ),
-                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                    profileOption(
-                      icon: Icons.notifications_none,
-                      title: 'الإشعارات والتنبيهات',
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                            const NotificationsSettingsScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                    profileOption(
-                      icon: Icons.help_outline,
-                      title: 'المساعدة والدعم',
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const HelpAndSupportScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                    profileOption(
-                      icon: Icons.logout,
-                      title: 'تسجيل الخروج',
-                      iconColor: Colors.red,
-                      textColor: Colors.red,
-                      onTap: () => showLogoutDialog(context),
-                    ),
-                  ],
+                          );
+                          loadUserData(); // إعادة تحميل البيانات في حال تم التعديل
+                        },
+                      ),
+                      const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                      profileOption(
+                        icon: Icons.notifications_none,
+                        title: 'الإشعارات والتنبيهات',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                              const NotificationsSettingsScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                      profileOption(
+                        icon: Icons.help_outline,
+                        title: 'المساعدة والدعم',
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HelpAndSupportScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                      profileOption(
+                        icon: Icons.logout,
+                        title: 'تسجيل الخروج',
+                        iconColor: Colors.red,
+                        textColor: Colors.red,
+                        onTap: () => showLogoutDialog(context),
+                      ),
+                    ],
+                  ),
                 ),
               ),
 

@@ -41,42 +41,46 @@ class _NotificationsSettingsScreenState
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFD7E9EC)),
-              ),
-              child: Column(
-                children: [
-                  _buildSwitchTile(
-                    title: 'تذكير بالمواعيد',
-                    subtitle: 'إشعار مسبق قبل موعدك بساعتين',
-                    value: appointmentReminders,
-                    onChanged: (val) => setState(() => appointmentReminders = val),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                  _buildSwitchTile(
-                    title: 'تحديثات الأطباء',
-                    subtitle: 'تنبيهك بأي تأخير أو تأكيد على الموعد',
-                    value: doctorUpdates,
-                    onChanged: (val) => setState(() => doctorUpdates = val),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                  _buildSwitchTile(
-                    title: 'العروض الطبية والخدمات',
-                    subtitle: 'استلام جديد الاستشارات الطبية والخصومات',
-                    value: offersAndPromotions,
-                    onChanged: (val) => setState(() => offersAndPromotions = val),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF0F5F6)),
-                  _buildSwitchTile(
-                    title: 'أصوات التنبيه',
-                    subtitle: 'تشغيل نغمة التطبيق عند وصول إشعار',
-                    value: appSounds,
-                    onChanged: (val) => setState(() => appSounds = val),
-                  ),
-                ],
+            Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              clipBehavior: Clip.antiAlias,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
+                ),
+                child: Column(
+                  children: [
+                    _buildSwitchTile(
+                      title: 'تذكير بالمواعيد',
+                      subtitle: 'إشعار مسبق قبل موعدك بساعتين',
+                      value: appointmentReminders,
+                      onChanged: (val) => setState(() => appointmentReminders = val),
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                    _buildSwitchTile(
+                      title: 'تحديثات الأطباء',
+                      subtitle: 'تنبيهك بأي تأخير أو تأكيد على الموعد',
+                      value: doctorUpdates,
+                      onChanged: (val) => setState(() => doctorUpdates = val),
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                    _buildSwitchTile(
+                      title: 'العروض الطبية والخدمات',
+                      subtitle: 'استلام جديد الاستشارات الطبية والخصومات',
+                      value: offersAndPromotions,
+                      onChanged: (val) => setState(() => offersAndPromotions = val),
+                    ),
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
+                    _buildSwitchTile(
+                      title: 'أصوات التنبيه',
+                      subtitle: 'تشغيل نغمة التطبيق عند وصول إشعار',
+                      value: appSounds,
+                      onChanged: (val) => setState(() => appSounds = val),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -94,7 +98,7 @@ class _NotificationsSettingsScreenState
     return SwitchListTile.adaptive(
       value: value,
       onChanged: onChanged,
-      activeColor: const Color(0xFF168AAD),
+      activeTrackColor: const Color(0xFF168AAD),
       title: Text(
         title,
         style: const TextStyle(

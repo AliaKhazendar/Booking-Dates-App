@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../models/doctor.dart';
 import '../database/database_helper.dart';
 import '../models/appointment.dart';
+import '../models/doctor.dart';
 import '../utils/arabic_date_formatter.dart';
 
 class BookAppointmentScreen extends StatefulWidget {
@@ -47,7 +47,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
         return Directionality(
           textDirection: TextDirection.rtl,
           child: AlertDialog(
-            title: Text(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            title: const Text(
               'تم تأكيد الموعد',
               style: TextStyle(
                 color: Color(0xFF16324F),
@@ -56,8 +59,8 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             ),
             content: Text(
               'تم حجز موعدك مع ${widget.doctor.name} بتاريخ '
-              '${dates[selectedDate].displayDate} الساعة $selectedTime',
-              style: TextStyle(color: Color(0xFF6B8793), height: 1.6),
+                  '${dates[selectedDate].displayDate} الساعة $selectedTime',
+              style: const TextStyle(color: Color(0xFF6B8793), height: 1.6),
             ),
             actions: [
               TextButton(
@@ -66,7 +69,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
-                child: Text(
+                child: const Text(
                   'عرض مواعيدي',
                   style: TextStyle(
                     color: Color(0xFF168AAD),
@@ -86,12 +89,12 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFFF6FBFC),
+        backgroundColor: const Color(0xFFF6FBFC),
         appBar: AppBar(
-          backgroundColor: Color(0xFFF6FBFC),
+          backgroundColor: const Color(0xFFF6FBFC),
           elevation: 0,
           centerTitle: true,
-          title: Text(
+          title: const Text(
             'حجز موعد',
             style: TextStyle(
               color: Color(0xFF16324F),
@@ -103,21 +106,25 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
+            icon: const Icon(
+              Icons.arrow_forward_ios_rounded,
+              color: Color(0xFF16324F),
+              size: 20,
+            ),
           ),
         ),
         body: SingleChildScrollView(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // معلومات الطبيب
+              // معلومات الطبيب: الأيقونة يمين والاسم والتخصص بجانبها مباشرة
               Container(
-                padding: EdgeInsets.all(15),
+                padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Color(0xFFD7E9EC)),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
                 ),
                 child: Row(
                   children: [
@@ -125,32 +132,32 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                       width: 58,
                       height: 58,
                       decoration: BoxDecoration(
-                        color: Color(0xFFE6F4F5),
+                        color: const Color(0xFFE6F4F5),
                         borderRadius: BorderRadius.circular(18),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.person,
                         color: Color(0xFF168AAD),
                         size: 30,
                       ),
                     ),
-                    SizedBox(width: 12),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             widget.doctor.name,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Color(0xFF16324F),
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
                             widget.doctor.specialty,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Color(0xFF168AAD),
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
@@ -163,11 +170,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 ),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              Text(
+              const Text(
                 'اختر اليوم',
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 18,
@@ -175,7 +181,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 ),
               ),
 
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
 
               Row(
                 children: List.generate(dates.length, (index) {
@@ -190,17 +196,19 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                       },
                       child: Container(
                         margin: EdgeInsets.only(
-                          left: index == 0 ? 0 : 5,
-                          right: index == dates.length - 1 ? 0 : 5,
+                          left: index == dates.length - 1 ? 0 : 5,
+                          right: index == 0 ? 0 : 5,
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 15),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
                         decoration: BoxDecoration(
-                          color: isSelected ? Color(0xFF168AAD) : Colors.white,
+                          color: isSelected
+                              ? const Color(0xFF168AAD)
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isSelected
-                                ? Color(0xFF168AAD)
-                                : Color(0xFFD7E9EC),
+                                ? const Color(0xFF168AAD)
+                                : const Color(0xFFD7E9EC),
                           ),
                         ),
                         child: Column(
@@ -209,18 +217,18 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                               dates[index].dayLabel,
                               style: TextStyle(
                                 color: isSelected
-                                    ? Color(0xFFD9F0F0)
-                                    : Color(0xFF6B8793),
+                                    ? const Color(0xFFD9F0F0)
+                                    : const Color(0xFF6B8793),
                                 fontSize: 12,
                               ),
                             ),
-                            SizedBox(height: 6),
+                            const SizedBox(height: 6),
                             Text(
                               dates[index].displayDate,
                               style: TextStyle(
                                 color: isSelected
                                     ? Colors.white
-                                    : Color(0xFF16324F),
+                                    : const Color(0xFF16324F),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),
@@ -233,11 +241,10 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 }),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              Text(
+              const Text(
                 'اختر الوقت',
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 18,
@@ -245,10 +252,11 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 ),
               ),
 
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
 
+              // الأوقات تبدأ من بداية السطر على اليمين
               Wrap(
-                alignment: WrapAlignment.end,
+                alignment: WrapAlignment.start,
                 spacing: 10,
                 runSpacing: 10,
                 children: times.map((time) {
@@ -262,14 +270,16 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                     },
                     child: Container(
                       width: 100,
-                      padding: EdgeInsets.symmetric(vertical: 13),
+                      padding: const EdgeInsets.symmetric(vertical: 13),
                       decoration: BoxDecoration(
-                        color: isSelected ? Color(0xFFE6F4F5) : Colors.white,
+                        color: isSelected
+                            ? const Color(0xFFE6F4F5)
+                            : Colors.white,
                         borderRadius: BorderRadius.circular(13),
                         border: Border.all(
                           color: isSelected
-                              ? Color(0xFF168AAD)
-                              : Color(0xFFD7E9EC),
+                              ? const Color(0xFF168AAD)
+                              : const Color(0xFFD7E9EC),
                         ),
                       ),
                       child: Text(
@@ -277,8 +287,8 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: isSelected
-                              ? Color(0xFF168AAD)
-                              : Color(0xFF16324F),
+                              ? const Color(0xFF168AAD)
+                              : const Color(0xFF16324F),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -287,49 +297,48 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 }).toList(),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              // ملخص الحجز
+              // ملخص الحجز: الليبل يمين والقيمة يسار
               Container(
-                padding: EdgeInsets.all(17),
+                padding: const EdgeInsets.all(17),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Color(0xFFD7E9EC)),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
+                    const Text(
                       'ملخص الحجز',
-                      textAlign: TextAlign.right,
                       style: TextStyle(
                         color: Color(0xFF16324F),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
                     summaryRow(
                       title: 'التاريخ',
                       value: dates[selectedDate].displayDate,
                     ),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     summaryRow(title: 'الوقت', value: selectedTime),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     summaryRow(title: 'نوع الزيارة', value: 'استشارة طبية'),
                   ],
                 ),
               ),
 
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               SizedBox(
                 height: 53,
                 child: ElevatedButton.icon(
                   onPressed: confirmBooking,
-                  icon: Icon(Icons.check, color: Colors.white),
-                  label: Text(
+                  icon: const Icon(Icons.check, color: Colors.white),
+                  label: const Text(
                     'تأكيد الحجز',
                     style: TextStyle(
                       color: Colors.white,
@@ -338,7 +347,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFF168AAD),
+                    backgroundColor: const Color(0xFF168AAD),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(17),
                     ),
@@ -357,13 +366,16 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
+          title,
+          style: const TextStyle(color: Color(0xFF6B8793), fontSize: 13),
+        ),
+        Text(
           value,
-          style: TextStyle(
+          style: const TextStyle(
             color: Color(0xFF168AAD),
             fontWeight: FontWeight.bold,
           ),
         ),
-        Text(title, style: TextStyle(color: Color(0xFF6B8793), fontSize: 13)),
       ],
     );
   }

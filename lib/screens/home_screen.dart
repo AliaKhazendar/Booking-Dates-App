@@ -31,35 +31,23 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final matchesSearch =
           doctor.name.contains(searchText) ||
-          doctor.specialty.contains(searchText);
+              doctor.specialty.contains(searchText);
 
       return matchesSpecialty && matchesSearch;
     }).toList();
   }
-
-  /* void showComingSoonMessage() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          textDirection: TextDirection.rtl,
-        ),
-        backgroundColor: Color(0xFF168AAD),
-      ),
-    );
-  }*/
 
   @override
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFFF6FBFC),
+        backgroundColor: const Color(0xFFF6FBFC),
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: 0,
-          selectedItemColor: Color(0xFF168AAD),
-          unselectedItemColor: Color(0xFF6B8793),
+          selectedItemColor: const Color(0xFF168AAD),
+          unselectedItemColor: const Color(0xFF6B8793),
           type: BottomNavigationBarType.fixed,
-
           onTap: (index) {
             if (index == 1) {
               Navigator.push(
@@ -77,8 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }
           },
-
-          items: [
+          items: const [
             BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
               activeIcon: Icon(Icons.home),
@@ -98,26 +85,17 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(left: 20, right: 20, top: 18, bottom: 25),
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 18, bottom: 25),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // رأس الصفحة
+                // رأس الصفحة: الترحيب على اليمين واللوجو على اليسار
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF168AAD),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(Icons.add, color: Colors.white, size: 24),
-                    ),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
                         Text(
                           'صباح الخير،',
                           style: TextStyle(
@@ -136,53 +114,52 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF168AAD),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(Icons.add, color: Colors.white, size: 24),
+                    ),
                   ],
                 ),
 
-                SizedBox(height: 22),
+                const SizedBox(height: 22),
 
-                // بانر الحجز
                 Container(
-                  padding: EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Color(0xFF168AAD),
+                    color: const Color(0xFF168AAD),
                     borderRadius: BorderRadius.circular(25),
                   ),
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.health_and_safety_outlined,
-                        color: Colors.white24,
-                        size: 75,
-                      ),
-                      SizedBox(width: 12),
                       Expanded(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            const Text(
                               'اهتم بصحتك اليوم',
-                              textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(height: 8),
-                            Text(
+                            const SizedBox(height: 8),
+                            const Text(
                               'احجز موعدك مع طبيبك المفضل بسهولة.',
-                              textAlign: TextAlign.right,
                               style: TextStyle(
                                 color: Color(0xFFD9F0F0),
                                 fontSize: 13,
                               ),
                             ),
-                            SizedBox(height: 14),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton.icon(
-                                onPressed: () {
+                            const SizedBox(height: 14),
+                            ElevatedButton(
+                              onPressed: () {
+                                if (doctors.isNotEmpty) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
@@ -191,43 +168,55 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                   );
-                                },
-                                icon: Icon(
-                                  Icons.arrow_back,
-                                  color: Color(0xFF168AAD),
-                                  size: 16,
+                                }
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                elevation: 0,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 8,
                                 ),
-                                label: Text(
-                                  'احجز الآن',
-                                  style: TextStyle(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: const [
+                                  Text(
+                                    'احجز الآن',
+                                    style: TextStyle(
+                                      color: Color(0xFF168AAD),
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  SizedBox(width: 6),
+                                  Icon(
+                                    Icons.arrow_forward,
                                     color: Color(0xFF168AAD),
-                                    fontWeight: FontWeight.bold,
+                                    size: 16,
                                   ),
-                                ),
-                                style: TextButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                ),
+                                ],
                               ),
                             ),
                           ],
                         ),
                       ),
+                      const SizedBox(width: 12),
+                      const Icon(
+                        Icons.health_and_safety_outlined,
+                        color: Colors.white24,
+                        size: 75,
+                      ),
                     ],
                   ),
                 ),
 
-                SizedBox(height: 18),
+                const SizedBox(height: 18),
 
-                // البحث
+                // حقل البحث
                 TextField(
-                  textAlign: TextAlign.right,
                   onChanged: (value) {
                     setState(() {
                       searchText = value;
@@ -235,43 +224,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   decoration: InputDecoration(
                     hintText: 'ابحث عن طبيب أو تخصص',
-                    hintStyle: TextStyle(
+                    hintStyle: const TextStyle(
                       color: Color(0xFF6B8793),
                       fontSize: 14,
                     ),
-                    prefixIcon: Icon(Icons.search, color: Color(0xFF6B8793)),
+                    prefixIcon: const Icon(Icons.search, color: Color(0xFF6B8793)),
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                      borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                      borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: BorderSide(color: Color(0xFF168AAD)),
+                      borderSide: const BorderSide(color: Color(0xFF168AAD)),
                     ),
                   ),
                 ),
 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-                // عنوان التخصصات
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '${filteredDoctors.length} أطباء',
-                      style: TextStyle(
-                        color: Color(0xFF168AAD),
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
+                    const Text(
                       'التخصصات',
                       style: TextStyle(
                         color: Color(0xFF16324F),
@@ -279,18 +259,25 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    Text(
+                      '${filteredDoctors.length} أطباء',
+                      style: const TextStyle(
+                        color: Color(0xFF168AAD),
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
 
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-                // التخصصات
                 SizedBox(
                   height: 45,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: specialties.length,
-                    separatorBuilder: (context, index) => SizedBox(width: 8),
+                    separatorBuilder: (context, index) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final specialty = specialties[index];
                       final isSelected = specialty == selectedSpecialty;
@@ -303,34 +290,25 @@ class _HomeScreenState extends State<HomeScreen> {
                             selectedSpecialty = specialty;
                           });
                         },
-                        selectedColor: Color(0xFF168AAD),
+                        selectedColor: const Color(0xFF168AAD),
                         backgroundColor: Colors.white,
                         labelStyle: TextStyle(
-                          color: isSelected ? Colors.white : Color(0xFF16324F),
+                          color: isSelected ? Colors.white : const Color(0xFF16324F),
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
-                        side: BorderSide(color: Color(0xFFD7E9EC)),
+                        side: const BorderSide(color: Color(0xFFD7E9EC)),
                       );
                     },
                   ),
                 ),
 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-                // عنوان الأطباء
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '${filteredDoctors.length} أطباء',
-                      style: TextStyle(
-                        color: Color(0xFF168AAD),
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
+                    const Text(
                       'أطباء مقترحون',
                       style: TextStyle(
                         color: Color(0xFF16324F),
@@ -338,19 +316,27 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    Text(
+                      '${filteredDoctors.length} أطباء',
+                      style: const TextStyle(
+                        color: Color(0xFF168AAD),
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ],
                 ),
 
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-                // قائمة الأطباء
                 if (filteredDoctors.isEmpty)
-                  Padding(
+                  const Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
-                    child: Text(
-                      'لا يوجد أطباء مطابقون للبحث',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
+                    child: Center(
+                      child: Text(
+                        'لا يوجد أطباء مطابقون للبحث',
+                        style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
+                      ),
                     ),
                   )
                 else
@@ -365,7 +351,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget doctorCard(Doctor doctor) {
     return GestureDetector(
-      // onTap: showComingSoonMessage,
       onTap: () {
         Navigator.push(
           context,
@@ -375,66 +360,71 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       },
       child: Container(
-        margin: EdgeInsets.only(bottom: 11),
-        padding: EdgeInsets.all(13),
+        margin: const EdgeInsets.only(bottom: 11),
+        padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Color(0xFFD7E9EC)),
+          border: Border.all(color: const Color(0xFFD7E9EC)),
         ),
         child: Row(
           children: [
-            Icon(Icons.chevron_left, color: Color(0xFF6B8793)),
-            SizedBox(width: 8),
+            Container(
+              width: 72,
+              height: 84,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE6F4F5),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: const Icon(Icons.person, color: Color(0xFF168AAD), size: 34),
+            ),
+            const SizedBox(width: 12),
+
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     doctor.name,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xFF16324F),
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     doctor.specialty,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Color(0xFF168AAD),
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 3),
+                  const SizedBox(height: 3),
                   Text(
                     doctor.clinic,
-                    textAlign: TextAlign.right,
-                    style: TextStyle(color: Color(0xFF6B8793), fontSize: 11),
+                    style: const TextStyle(color: Color(0xFF6B8793), fontSize: 11),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text(
-                        doctor.experience,
-                        style: TextStyle(
-                          color: Color(0xFF6B8793),
-                          fontSize: 11,
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Icon(Icons.star, color: Colors.amber, size: 16),
-                      SizedBox(width: 3),
+                      const Icon(Icons.star, color: Colors.amber, size: 16),
+                      const SizedBox(width: 3),
                       Text(
                         doctor.rating,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Color(0xFF16324F),
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        doctor.experience,
+                        style: const TextStyle(
+                          color: Color(0xFF6B8793),
+                          fontSize: 11,
                         ),
                       ),
                     ],
@@ -442,16 +432,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            SizedBox(width: 12),
-            Container(
-              width: 72,
-              height: 84,
-              decoration: BoxDecoration(
-                color: Color(0xFFE6F4F5),
-                borderRadius: BorderRadius.circular(17),
-              ),
-              child: Icon(Icons.person, color: Color(0xFF168AAD), size: 34),
-            ),
+
+            const Icon(Icons.chevron_right, color: Color(0xFF6B8793)),
           ],
         ),
       ),

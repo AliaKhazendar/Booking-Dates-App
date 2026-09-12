@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../services/local_auth_service.dart';
+import 'help_and_support_screen.dart';
 import 'login_screen.dart';
+import 'notifications_settings_screen.dart';
+import 'personal_info_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -36,14 +39,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFFF6FBFC),
-
+        backgroundColor: const Color(0xFFF6FBFC),
         appBar: AppBar(
-          backgroundColor: Color(0xFFF6FBFC),
+          backgroundColor: const Color(0xFFF6FBFC),
           elevation: 0,
           centerTitle: true,
-
-          title: Text(
+          title: const Text(
             'حسابي',
             style: TextStyle(
               color: Color(0xFF16324F),
@@ -51,82 +52,66 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fontWeight: FontWeight.bold,
             ),
           ),
-
           leading: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFF16324F)),
           ),
         ),
-
         body: SingleChildScrollView(
-          padding: EdgeInsets.all(20),
-
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // بطاقة المستخدم
+              // بطاقة المستخدم - تم تعديل المحاذاة ليكون الكلام بجانب الأيقونة
               Container(
-                padding: EdgeInsets.all(20),
-
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Color(0xFF168AAD),
+                  color: const Color(0xFF168AAD),
                   borderRadius: BorderRadius.circular(24),
                 ),
-
                 child: Row(
                   children: [
                     // صورة المستخدم
                     Container(
                       width: 68,
                       height: 68,
-
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(23),
                       ),
-
-                      child: Icon(
+                      child: const Icon(
                         Icons.person,
                         color: Color(0xFF168AAD),
                         size: 38,
                       ),
                     ),
+                    const SizedBox(width: 14),
 
-                    SizedBox(width: 14),
-
-                    // بيانات المستخدم
+                    // بيانات المستخدم بجانب الأيقونة مباشرة
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'مرحبًا بك',
+                          const Text(
+                            'مرحبًا بك،',
                             style: TextStyle(
                               color: Color(0xFFD9F0F0),
                               fontSize: 13,
                             ),
                           ),
-
-                          SizedBox(height: 5),
-
+                          const SizedBox(height: 4),
                           Text(
-                            userName.isEmpty ? 'المستخدم' : userName,
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
+                            userName.isEmpty ? 'زائر موعدي' : userName,
+                            style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 20,
+                              fontSize: 19,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-
-                          SizedBox(height: 5),
-
+                          const SizedBox(height: 3),
                           Text(
-                            userEmail,
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
+                            userEmail.isEmpty ? 'user@moedi.com' : userEmail,
+                            style: const TextStyle(
                               color: Color(0xFFD9F0F0),
                               fontSize: 12,
                             ),
@@ -138,35 +123,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
 
-              SizedBox(height: 22),
+              const SizedBox(height: 22),
 
               // الإحصائيات
               Container(
-                padding: EdgeInsets.symmetric(vertical: 20),
-
+                padding: const EdgeInsets.symmetric(vertical: 20),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Color(0xFFD7E9EC)),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
                 ),
-
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     statisticItem(number: '2', title: 'مواعيد قادمة'),
-
-                    Container(width: 1, height: 38, color: Color(0xFFD7E9EC)),
-
+                    Container(width: 1, height: 38, color: const Color(0xFFD7E9EC)),
                     statisticItem(number: '5', title: 'إجمالي المواعيد'),
                   ],
                 ),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              Text(
+              const Text(
                 'إعدادات الحساب',
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 18,
@@ -174,63 +154,76 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
 
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-              // قائمة الإعدادات
+              // خيارات الإعدادات مع ربط الصفحات الجديدة
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Color(0xFFD7E9EC)),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
                 ),
-
                 child: Column(
                   children: [
                     profileOption(
                       icon: Icons.person_outline,
                       title: 'المعلومات الشخصية',
-                      onTap: () {
-                        showMessage(context, 'المعلومات الشخصية');
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => PersonalInfoScreen(
+                              initialName: userName,
+                              initialEmail: userEmail,
+                            ),
+                          ),
+                        );
+                        loadUserData(); // إعادة تحميل البيانات في حال تم التعديل
                       },
                     ),
-
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
                     profileOption(
                       icon: Icons.notifications_none,
-                      title: 'الإشعارات',
+                      title: 'الإشعارات والتنبيهات',
                       onTap: () {
-                        showMessage(
+                        Navigator.push(
                           context,
-                          'إعدادات الإشعارات سيتم إضافتها لاحقًا',
+                          MaterialPageRoute(
+                            builder: (context) =>
+                            const NotificationsSettingsScreen(),
+                          ),
                         );
                       },
                     ),
-
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
                     profileOption(
                       icon: Icons.help_outline,
                       title: 'المساعدة والدعم',
                       onTap: () {
-                        showMessage(context, 'قسم المساعدة سيتم إضافته لاحقًا');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const HelpAndSupportScreen(),
+                          ),
+                        );
                       },
                     ),
-
+                    const Divider(height: 1, color: Color(0xFFF0F5F6)),
                     profileOption(
                       icon: Icons.logout,
                       title: 'تسجيل الخروج',
                       iconColor: Colors.red,
                       textColor: Colors.red,
-                      onTap: () {
-                        showLogoutDialog(context);
-                      },
+                      onTap: () => showLogoutDialog(context),
                     ),
                   ],
                 ),
               ),
 
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
 
-              Text(
+              const Text(
                 'موعدي • الإصدار التجريبي 1.0',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
@@ -242,27 +235,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // عنصر الإحصائيات
   Widget statisticItem({required String number, required String title}) {
     return Column(
       children: [
         Text(
           number,
-          style: TextStyle(
+          style: const TextStyle(
             color: Color(0xFF16324F),
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),
         ),
-
-        SizedBox(height: 5),
-
-        Text(title, style: TextStyle(color: Color(0xFF6B8793), fontSize: 12)),
+        const SizedBox(height: 5),
+        Text(title, style: const TextStyle(color: Color(0xFF6B8793), fontSize: 12)),
       ],
     );
   }
 
-  // عنصر من قائمة الإعدادات
   Widget profileOption({
     required IconData icon,
     required String title,
@@ -272,27 +261,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }) {
     return ListTile(
       onTap: onTap,
-      contentPadding: EdgeInsets.zero,
-
-      leading: Icon(Icons.chevron_left, color: Colors.grey.shade400),
-
-      trailing: Container(
-        width: 38,
-        height: 38,
-
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      trailing: const Icon(Icons.chevron_left, color: Color(0xFF9EACB2)),
+      leading: Container(
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(
           color: iconColor == Colors.red
-              ? Color(0xFFFDE9E7)
-              : Color(0xFFE6F4F5),
+              ? const Color(0xFFFDE9E7)
+              : const Color(0xFFE6F4F5),
           borderRadius: BorderRadius.circular(12),
         ),
-
-        child: Icon(icon, color: iconColor, size: 19),
+        child: Icon(icon, color: iconColor, size: 20),
       ),
-
       title: Text(
         title,
-        textAlign: TextAlign.right,
         style: TextStyle(
           color: textColor,
           fontSize: 14,
@@ -302,79 +285,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // رسالة بسيطة
-  void showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message, textDirection: TextDirection.rtl),
-        backgroundColor: Color(0xFF168AAD),
-      ),
-    );
-  }
-
-  // نافذة تسجيل الخروج
   void showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
-
       builder: (context) {
         return Directionality(
           textDirection: TextDirection.rtl,
-
           child: AlertDialog(
-            title: Text(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            title: const Text(
               'تسجيل الخروج',
               style: TextStyle(
                 color: Color(0xFF16324F),
                 fontWeight: FontWeight.bold,
               ),
             ),
-
-            content: Text(
-              'هل تريد تسجيل الخروج من التطبيق؟',
+            content: const Text(
+              'هل أنت متأكد من رغبتك في تسجيل الخروج من التطبيق؟',
               style: TextStyle(color: Color(0xFF6B8793)),
             ),
-
             actions: [
-              // تراجع
               TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-
-                child: Text(
-                  'تراجع',
-                  style: TextStyle(color: Color(0xFF6B8793)),
-                ),
+                onPressed: () => Navigator.pop(context),
+                child: const Text('إلغاء', style: TextStyle(color: Color(0xFF6B8793))),
               ),
-
-              // تسجيل الخروج
-              TextButton(
+              ElevatedButton(
                 onPressed: () async {
                   await LocalAuthService.instance.logout();
-
                   if (!context.mounted) return;
-
-                  // إغلاق Dialog
                   Navigator.pop(context);
-
-                  // الذهاب إلى Login وحذف كل الصفحات السابقة
                   Navigator.pushAndRemoveUntil(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const LoginScreen(),
-                    ),
-                    (route) => false,
+                    MaterialPageRoute(builder: (context) => const LoginScreen()),
+                        (route) => false,
                   );
                 },
-
-                child: Text(
-                  'تسجيل الخروج',
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontWeight: FontWeight.bold,
-                  ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
+                child: const Text('تسجيل الخروج', style: TextStyle(color: Colors.white)),
               ),
             ],
           ),

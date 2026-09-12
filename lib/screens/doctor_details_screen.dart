@@ -12,12 +12,12 @@ class DoctorDetailsScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFFF6FBFC),
+        backgroundColor: const Color(0xFFF6FBFC),
         appBar: AppBar(
-          backgroundColor: Color(0xFFF6FBFC),
+          backgroundColor: const Color(0xFFF6FBFC),
           elevation: 0,
           centerTitle: true,
-          title: Text(
+          title: const Text(
             'تفاصيل الطبيب',
             style: TextStyle(
               color: Color(0xFF16324F),
@@ -25,23 +25,24 @@ class DoctorDetailsScreen extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
+          // أيقونة الرجوع الصحيحة لواجهات اليمين لليسار (تشير لليمين)
           leading: IconButton(
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
+            icon: const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF16324F), size: 20),
           ),
         ),
         body: SingleChildScrollView(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // معلومات الطبيب الأساسية
               Container(
-                padding: EdgeInsets.all(22),
+                padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: Color(0xFFE6F4F5),
+                  color: const Color(0xFFE6F4F5),
                   borderRadius: BorderRadius.circular(25),
                 ),
                 child: Column(
@@ -53,55 +54,49 @@ class DoctorDetailsScreen extends StatelessWidget {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.person,
                         color: Color(0xFF168AAD),
                         size: 52,
                       ),
                     ),
-
-                    SizedBox(height: 15),
-
+                    const SizedBox(height: 15),
                     Text(
                       doctor.name,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Color(0xFF16324F),
                         fontSize: 23,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
-                    SizedBox(height: 5),
-
+                    const SizedBox(height: 5),
                     Text(
                       doctor.specialty,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Color(0xFF168AAD),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
-                    SizedBox(height: 12),
-
+                    const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          doctor.experience,
-                          style: TextStyle(
-                            color: Color(0xFF6B8793),
-                            fontSize: 13,
-                          ),
-                        ),
-                        SizedBox(width: 14),
-                        Icon(Icons.star, color: Colors.amber, size: 18),
-                        SizedBox(width: 4),
+                        const Icon(Icons.star, color: Colors.amber, size: 18),
+                        const SizedBox(width: 4),
                         Text(
                           doctor.rating,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Color(0xFF16324F),
                             fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Text(
+                          doctor.experience,
+                          style: const TextStyle(
+                            color: Color(0xFF6B8793),
+                            fontSize: 13,
                           ),
                         ),
                       ],
@@ -110,15 +105,15 @@ class DoctorDetailsScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 18),
+              const SizedBox(height: 18),
 
-              // معلومات العيادة
+              // معلومات العيادة (الأيقونة أولاً ثم النصوص بجانبها مباشرة من اليمين)
               Container(
-                padding: EdgeInsets.all(17),
+                padding: const EdgeInsets.all(17),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Color(0xFFD7E9EC)),
+                  border: Border.all(color: const Color(0xFFD7E9EC)),
                 ),
                 child: Column(
                   children: [
@@ -127,7 +122,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                       title: 'العيادة',
                       value: doctor.clinic,
                     ),
-                    SizedBox(height: 15),
+                    const SizedBox(height: 15),
                     informationRow(
                       icon: Icons.access_time,
                       title: 'أوقات العمل',
@@ -137,11 +132,10 @@ class DoctorDetailsScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              Text(
+              const Text(
                 'نبذة عن الطبيب',
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 18,
@@ -149,23 +143,21 @@ class DoctorDetailsScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
 
               Text(
                 doctor.description,
-                textAlign: TextAlign.right,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Color(0xFF6B8793),
                   fontSize: 14,
                   height: 1.7,
                 ),
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              Text(
+              const Text(
                 'الأوقات المتاحة اليوم',
-                textAlign: TextAlign.right,
                 style: TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 18,
@@ -173,10 +165,11 @@ class DoctorDetailsScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
 
+              // تبدأ الأوقات من اليمين بشكل طبيعي
               Wrap(
-                alignment: WrapAlignment.end,
+                alignment: WrapAlignment.start,
                 spacing: 9,
                 runSpacing: 9,
                 children: [
@@ -187,7 +180,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                 ],
               ),
 
-              SizedBox(height: 28),
+              const SizedBox(height: 28),
 
               SizedBox(
                 height: 53,
@@ -201,8 +194,8 @@ class DoctorDetailsScreen extends StatelessWidget {
                       ),
                     );
                   },
-                  icon: Icon(Icons.calendar_month, color: Colors.white),
-                  label: Text(
+                  icon: const Icon(Icons.calendar_month, color: Colors.white),
+                  label: const Text(
                     'اختيار موعد',
                     style: TextStyle(
                       color: Colors.white,
@@ -211,7 +204,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFF168AAD),
+                    backgroundColor: const Color(0xFF168AAD),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(17),
                     ),
@@ -231,22 +224,30 @@ class DoctorDetailsScreen extends StatelessWidget {
     required String value,
   }) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Icon(icon, color: Color(0xFF168AAD), size: 21),
-        SizedBox(width: 12),
+        Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: const Color(0xFFE6F4F5),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(icon, color: const Color(0xFF168AAD), size: 22),
+        ),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
+                style: const TextStyle(color: Color(0xFF6B8793), fontSize: 12),
               ),
-              SizedBox(height: 3),
+              const SizedBox(height: 2),
               Text(
                 value,
-                textAlign: TextAlign.right,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Color(0xFF16324F),
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -261,14 +262,14 @@ class DoctorDetailsScreen extends StatelessWidget {
 
   Widget availableTime(String time) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       decoration: BoxDecoration(
-        color: Color(0xFFE6F4F5),
+        color: const Color(0xFFE6F4F5),
         borderRadius: BorderRadius.circular(13),
       ),
       child: Text(
         time,
-        style: TextStyle(
+        style: const TextStyle(
           color: Color(0xFF168AAD),
           fontWeight: FontWeight.bold,
           fontSize: 13,

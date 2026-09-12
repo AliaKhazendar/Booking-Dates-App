@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
 enum LoginResult { success, noAccount, invalidCredentials }
 
 class LocalUserProfile {

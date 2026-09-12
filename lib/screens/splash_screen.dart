@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
       context,
       MaterialPageRoute(
         builder: (context) =>
-            isLoggedIn ? const HomeScreen() : const LoginScreen(),
+        isLoggedIn ? const HomeScreen() : const LoginScreen(),
       ),
     );
   }
@@ -38,14 +38,19 @@ class _SplashScreenState extends State<SplashScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFF168AAD),
+        backgroundColor: const Color(0xFF168AAD),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.add, color: Colors.white, size: 70),
-              SizedBox(height: 12),
-              Text(
+              Image.asset(
+                'assets/images/logo.png',
+                width: 90,
+                height: 90,
+                // color: Colors.white,
+              ),
+              const SizedBox(height: 16),
+              const Text(
                 'موعدي',
                 style: TextStyle(
                   color: Colors.white,
@@ -53,8 +58,8 @@ class _SplashScreenState extends State<SplashScreen> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 8),
-              Text(
+              const SizedBox(height: 8),
+              const Text(
                 'احجز موعدك بكل سهولة',
                 style: TextStyle(color: Color(0xFFD9F0F0), fontSize: 14),
               ),

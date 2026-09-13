@@ -38,32 +38,14 @@ class _SplashScreenState extends State<SplashScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xFF168AAD),
+        backgroundColor: const Color(0xFFE8EDEF),
         body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                'assets/images/logo.png',
-                width: 90,
-                height: 90,
-                // color: Colors.white,
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'موعدي',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'احجز موعدك بكل سهولة',
-                style: TextStyle(color: Color(0xFFD9F0F0), fontSize: 14),
-              ),
-            ],
+          child: Image.asset(
+            "assets/images/logo2.png",
+            width: 120,
+            height: 120,
+            color: const Color(0xFF168AAD),
+            fit: BoxFit.contain,
           ),
         ),
       ),

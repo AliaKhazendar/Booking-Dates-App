@@ -107,7 +107,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
               Navigator.pop(context);
             },
             icon: const Icon(
-              Icons.arrow_forward_ios_rounded,
+              Icons.arrow_back_ios,
               color: Color(0xFF16324F),
               size: 20,
             ),

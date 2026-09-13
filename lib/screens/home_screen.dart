@@ -114,14 +114,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF168AAD),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Icon(Icons.add, color: Colors.white, size: 24),
+                    Image.asset(
+                      "assets/images/logo2.png",
+                      width: 40,
+                      height: 40,
+                      color: const Color(0xFF168AAD),
+                      fit: BoxFit.contain,
                     ),
                   ],
                 ),

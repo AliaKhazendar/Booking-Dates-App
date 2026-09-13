@@ -71,7 +71,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: Icon(Icons.arrow_forward, color: Color(0xFF16324F)),
+            icon: Icon(Icons.arrow_back, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(
@@ -96,7 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Text(
                 'أنشئ حسابك واحصل على تجربة حجز أسهل',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Color(0xFF6B8793), fontSize: 14),
+                style: TextStyle(color: Color(0xFF6B8793), fontSize: 14 , fontWeight: FontWeight.bold),
               ),
 
               SizedBox(height: 35),

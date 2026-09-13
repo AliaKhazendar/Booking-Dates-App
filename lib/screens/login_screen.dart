@@ -83,45 +83,17 @@ class _LoginScreenState extends State<LoginScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: Color(0xFFF6FBFC),
+        backgroundColor: const Color(0xFFF6FBFC),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(height: 25),
+                const SizedBox(height: 40),
 
-                // شعار التطبيق
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Text(
-                      'موعدي',
-                      style: TextStyle(
-                        color: Color(0xFF16324F),
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF168AAD),
-                        borderRadius: BorderRadius.circular(17),
-                      ),
-                      child: Icon(Icons.add, color: Colors.white, size: 27),
-                    ),
-                  ],
-                ),
-
-                SizedBox(height: 80),
-
-                Text(
+                const Text(
                   'صحتك تبدأ بخطوة',
-                  textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Color(0xFF168AAD),
                     fontSize: 15,
@@ -129,11 +101,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-                Text(
+                const Text(
                   'احجز موعدك الطبي\nبكل سهولة',
-                  textAlign: TextAlign.right,
                   style: TextStyle(
                     color: Color(0xFF16324F),
                     fontSize: 34,
@@ -142,12 +113,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-                Text(
+                const Text(
                   'اختر الطبيب والوقت المناسب لك، '
-                  'وخلي موعدك دائمًا تحت السيطرة.',
-                  textAlign: TextAlign.right,
+                      'وخلي موعدك دائمًا تحت السيطرة.',
                   style: TextStyle(
                     color: Color(0xFF6B8793),
                     fontSize: 15,
@@ -155,22 +125,21 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                SizedBox(height: 55),
+                const SizedBox(height: 45),
 
                 Container(
-                  padding: EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: Color(0xFFD7E9EC)),
+                    border: Border.all(color: const Color(0xFFD7E9EC)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // البريد الإلكتروني
-                      Text(
+                      const Text(
                         'البريد الإلكتروني',
-                        textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Color(0xFF16324F),
                           fontSize: 14,
@@ -178,35 +147,34 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
 
                       TextField(
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
-                        textAlign: TextAlign.right,
                         decoration: InputDecoration(
                           hintText: 'name@email.com',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             color: Color(0xFF6B8793),
                             fontSize: 14,
                           ),
-                          prefixIcon: Icon(
+                          prefixIcon: const Icon(
                             Icons.email_outlined,
                             color: Color(0xFF6B8793),
                           ),
                           filled: true,
-                          fillColor: Color(0xFFF6FBFC),
+                          fillColor: const Color(0xFFF6FBFC),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                            borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                            borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0xFF168AAD),
                               width: 1.5,
                             ),
@@ -214,12 +182,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
 
                       // كلمة المرور
-                      Text(
+                      const Text(
                         'كلمة المرور',
-                        textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Color(0xFF16324F),
                           fontSize: 14,
@@ -227,19 +194,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
 
                       TextField(
                         controller: passwordController,
                         obscureText: hidePassword,
-                        textAlign: TextAlign.right,
                         decoration: InputDecoration(
                           hintText: '********',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             color: Color(0xFF6B8793),
                             fontSize: 14,
                           ),
-                          prefixIcon: Icon(
+                          prefixIcon: const Icon(
                             Icons.lock_outline,
                             color: Color(0xFF6B8793),
                           ),
@@ -253,22 +219,22 @@ class _LoginScreenState extends State<LoginScreen> {
                               hidePassword
                                   ? Icons.visibility_off_outlined
                                   : Icons.visibility_outlined,
-                              color: Color(0xFF6B8793),
+                              color: const Color(0xFF6B8793),
                             ),
                           ),
                           filled: true,
-                          fillColor: Color(0xFFF6FBFC),
+                          fillColor: const Color(0xFFF6FBFC),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                            borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(color: Color(0xFFD7E9EC)),
+                            borderSide: const BorderSide(color: Color(0xFFD7E9EC)),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(15),
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0xFF168AAD),
                               width: 1.5,
                             ),
@@ -278,15 +244,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       // رسالة الخطأ
                       if (errorMessage.isNotEmpty) ...[
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         Text(
                           errorMessage,
-                          textAlign: TextAlign.right,
-                          style: TextStyle(color: Colors.red, fontSize: 12),
+                          style: const TextStyle(color: Colors.red, fontSize: 12),
                         ),
                       ],
 
-                      SizedBox(height: 20),
+                      const SizedBox(height: 20),
 
                       // زر تسجيل الدخول
                       SizedBox(
@@ -294,17 +259,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton.icon(
                           onPressed: isLoading ? null : login,
                           icon: isLoading
-                              ? SizedBox(
-                                  width: 18,
-                                  height: 18,
-                                  child: CircularProgressIndicator(
-                                    color: Colors.white,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Icon(Icons.arrow_back, color: Colors.white),
-                          label: Text(
-                            isLoading ? 'جاري الدخول...' : 'الدخول إلى حسابي',
+                              ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                              : const Icon(Icons.arrow_forward, color: Colors.white),
+                          label: const Text(
+                            'الدخول إلى حسابي',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -312,8 +277,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFF168AAD),
-                            disabledBackgroundColor: Color(0xFF8BBFCA),
+                            backgroundColor: const Color(0xFF168AAD),
+                            disabledBackgroundColor: const Color(0xFF8BBFCA),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(17),
                             ),
@@ -321,7 +286,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      SizedBox(height: 12),
+                      const SizedBox(height: 12),
 
                       // إنشاء حساب
                       TextButton(
@@ -333,7 +298,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           );
                         },
-                        child: Text.rich(
+                        child: const Text.rich(
                           TextSpan(
                             text: 'ليس لديك حساب؟ ',
                             style: TextStyle(color: Color(0xFF6B8793)),
@@ -353,13 +318,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
-                SizedBox(height: 18),
-
-                Text(
-                  'نسخة تجريبية لمشروع جامعي',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
-                ),
+                const SizedBox(height: 18),
               ],
             ),
           ),

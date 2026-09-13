@@ -65,7 +65,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
           ),
           leading: IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF16324F)),
+            icon: const Icon(Icons.arrow_back_ios, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(

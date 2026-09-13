@@ -54,7 +54,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           leading: IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF16324F)),
+            icon: const Icon(Icons.arrow_back_ios, color: Color(0xFF16324F)),
           ),
         ),
         body: SingleChildScrollView(
@@ -62,7 +62,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // بطاقة المستخدم - تم تعديل المحاذاة ليكون الكلام بجانب الأيقونة
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -87,7 +86,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(width: 14),
 
-                    // بيانات المستخدم بجانب الأيقونة مباشرة
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,6 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             style: const TextStyle(
                               color: Color(0xFFD9F0F0),
                               fontSize: 12,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
@@ -227,11 +226,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               const SizedBox(height: 30),
 
-              const Text(
-                'موعدي • الإصدار التجريبي 1.0',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
-              ),
+              // const Text(
+              //   'موعدي • الإصدار التجريبي 1.0',
+              //   textAlign: TextAlign.center,
+              //   style: TextStyle(color: Color(0xFF6B8793), fontSize: 12),
+              // ),
             ],
           ),
         ),
@@ -266,7 +265,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListTile(
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-      trailing: const Icon(Icons.chevron_left, color: Color(0xFF9EACB2)),
+      trailing: const Icon(Icons.arrow_right, color: Color(0xFF9EACB2)),
       leading: Container(
         width: 40,
         height: 40,

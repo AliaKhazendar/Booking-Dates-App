@@ -30,7 +30,7 @@ class DoctorDetailsScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF16324F), size: 20),
+            icon: const Icon(Icons.arrow_back_ios, color: Color(0xFF16324F), size: 20),
           ),
         ),
         body: SingleChildScrollView(
